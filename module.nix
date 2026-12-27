@@ -38,8 +38,8 @@ let
         requiresReauthentication
         requiresPushedAuthorizationRequests
         ;
-      callbackURLs = map (lib.removeSuffix "/") c.redirectUris;
-      logoutCallbackURLs = map (lib.removeSuffix "/") c.logoutRedirectUris;
+      callbackURLs = c.redirectUris;
+      logoutCallbackURLs = c.logoutRedirectUris;
       launchURL = if c.launchURL != "" then c.launchURL else null;
       customClaims = if hasClaims then c.customClaims else { };
       userGroupName = if hasClaims then "${c.id}-users" else null;
